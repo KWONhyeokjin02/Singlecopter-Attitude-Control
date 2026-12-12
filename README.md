@@ -56,15 +56,15 @@ MATLAB/Simulink에서 롤·피치 각도 추종, 요 각속도 제어, 구동기
 #### 2.1 전체 제어 구조
 
 ```mermaid
-flowchart LR
-    A["RC Command<br/>목표 자세·각속도"] --> B["Attitude Controller<br/>자세 제어기"]
-    B --> C["Vane Mixer<br/>4개 베인 명령"]
-    C --> D["Servo Model<br/>구동 응답"]
-    D --> E["Vane Effect<br/>제어 효과"]
-    E --> F["Vehicle Plant<br/>기체 응답"]
-    F --> G["Attitude & Angular Rate<br/>관측 상태"]
+flowchart TD
+    A["RC 입력<br/>목표값"] --> B["자세 제어기"]
+    B --> C["베인 믹서<br/>4개 명령"]
+    C --> D["서보 모델<br/>구동 응답"]
+    D --> E["베인 효과"]
+    E --> F["기체 모델<br/>자세 응답"]
+    F --> G["자세·각속도<br/>피드백"]
     G --> B
-    H["Disturbance<br/>로터 반토크"] -.-> F
+    H["로터 반토크<br/>외란"] -.-> F
 ```
 
 제어기는 조종기로부터 목표값을 받아 측정된 자세 및 각속도와 비교하고, 오차를 줄이기 위한 제어 명령을 생성한다. 이후 베인 믹서와 서보 모델을 통해 기체의 응답을 계산하고, 결과를 다시 제어기로 전달하는 폐루프 구조를 사용하였다.
@@ -140,14 +140,14 @@ run_singlecopter_simulink_3d
 
 ```mermaid
 flowchart TD
-    A["조종기 입력 / RC"] --> C["참조 신호 처리"]
-    B["IMU<br/>가속도계 및 자이로"] --> D["자세 추정"]
-    C --> E["임베디드 제어기<br/>C/C++"]
+    A["RC 입력"] --> C["참조 신호<br/>처리"]
+    B["IMU<br/>가속도·각속도"] --> D["자세 추정"]
+    C --> E["임베디드<br/>제어기<br/>C/C++"]
     D --> E
-    E --> F["베인 출력 처리"]
+    E --> F["베인 출력<br/>처리"]
     F --> G["서보 구동기"]
-    H["보정 및 준비 상태 확인"] -.-> E
-    I["시리얼 진단 출력"] -.-> H
+    H["보정 및<br/>상태 확인"] -.-> E
+    I["시리얼<br/>진단 출력"] -.-> H
 ```
 
 #### 주요 구성 요소
@@ -288,15 +288,15 @@ This project investigates how **four slipstream deflection vanes** beneath the r
 #### 2.1 Overall Control Architecture
 
 ```mermaid
-flowchart LR
-    A["RC Command<br/>Reference attitude and rate"] --> B["Attitude Controller"]
-    B --> C["Vane Mixer<br/>Four vane commands"]
-    C --> D["Servo Model<br/>Actuator response"]
-    D --> E["Vane Effect<br/>Control effect"]
-    E --> F["Vehicle Plant<br/>Vehicle response"]
-    F --> G["Attitude & Angular Rate<br/>Observed states"]
+flowchart TD
+    A["RC input<br/>Reference"] --> B["Attitude<br/>controller"]
+    B --> C["Vane mixer<br/>4 commands"]
+    C --> D["Servo model<br/>Response"]
+    D --> E["Vane effect"]
+    E --> F["Vehicle<br/>plant"]
+    F --> G["Attitude<br/>Rate feedback"]
     G --> B
-    H["Disturbance<br/>Rotor reaction torque"] -.-> F
+    H["Rotor torque<br/>Disturbance"] -.-> F
 ```
 
 The controller receives pilot reference commands, compares them with measured attitudes and angular rates, and calculates control commands to reduce tracking error. The vane mixer and servo model determine the vehicle response, which is fed back to the controller in a closed loop.
@@ -372,14 +372,14 @@ The control concept developed in simulation was implemented in C/C++ with separa
 
 ```mermaid
 flowchart TD
-    A["Pilot input / RC"] --> C["Reference processing"]
-    B["IMU<br/>Accelerometer & gyroscope"] --> D["Attitude estimation"]
-    C --> E["Embedded controller<br/>C/C++"]
+    A["RC input"] --> C["Reference<br/>processing"]
+    B["IMU<br/>Accel / Gyro"] --> D["Attitude<br/>estimation"]
+    C --> E["Embedded<br/>controller<br/>C/C++"]
     D --> E
-    E --> F["Vane output processing"]
-    F --> G["Servo actuators"]
-    H["Calibration & readiness checks"] -.-> E
-    I["Serial diagnostics"] -.-> H
+    E --> F["Vane output<br/>processing"]
+    F --> G["Servo<br/>actuators"]
+    H["Calibration<br/>Readiness"] -.-> E
+    I["Serial<br/>diagnostics"] -.-> H
 ```
 
 #### Major Components
