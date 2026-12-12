@@ -138,7 +138,7 @@ Simulink에서 기본 제어 블록을 이용하여 자세 제어와 기체 응�
 
 #### 3.3 시뮬레이션 실행
 
-MATLAB R2024a와 Simulink가 설치된 환경에서 시뮬레이션 폴더를 현재 작업 폴더로 지정한다. SLX 모델과 M 파일은 같은 폴더에 배치한다.
+MATLAB R2024a와 Simulink가 설치된 환경에서 저장소의 [`simulation/`](./simulation/) 폴더를 현재 작업 폴더로 지정한다. SLX 모델과 MATLAB 스크립트는 이 폴더에 함께 들어 있다.
 
 MATLAB Command Window에서 다음 함수를 실행한다.
 
@@ -207,12 +207,12 @@ flowchart TD
 
 ### 6. 프로젝트 파일 구성
 
-아래는 프로젝트 최종 소스 보관본을 기준으로 정리한 파일 구성이다.
+[펌웨어](./firmware/Singlecopter/)와 [시뮬레이션 파일](./simulation/)은 다음과 같이 구성되어 있다.
 
 ```text
 Singlecopter-Attitude-Control/
 ├── README.md
-├── Main_Control_Code/
+├── firmware/Singlecopter/
 │   ├── Singlecopter.ino
 │   ├── singlecopter_controller.c
 │   ├── singlecopter_controller.h
@@ -220,23 +220,23 @@ Singlecopter-Attitude-Control/
 │   ├── Calibration.h
 │   ├── FlightGate.h
 │   └── LevelTrimCapture.h
-└── 시뮬레이션 실행/
+└── simulation/
     ├── singlecopter_control_Final.slx
     ├── run_singlecopter_simulink_3d.m
-    └── READ ME.txt
+    └── README.txt
 ```
 
 | 파일 | 설명 |
 | :--- | :--- |
-| `singlecopter_control_Final.slx` | 이산시간 폐루프 자세 제어 및 베인·서보·기체 모델의 최종 Simulink 모델 |
-| `run_singlecopter_simulink_3d.m` | 모델 출력에 기반한 3D 비행 시나리오 및 조종 스틱 시각화 |
-| `Singlecopter.ino` | ESP32의 전체 입출력과 자세 추정·제어 루프 통합 |
-| `singlecopter_controller.c / .h` | 하드웨어 독립적인 C 제어기 구현 및 인터페이스 |
-| `Model.h` | 제어 관련 자료구조와 단순화된 모델 및 변환 함수 |
-| `Calibration.h` | 프로젝트 기체에 대한 보정 파라미터 |
-| `FlightGate.h` | 동작 준비 상태 및 운용 모드 관리 로직 |
-| `LevelTrimCapture.h` | 정지 상태의 롤·피치 기준 자세 수집 및 관리 |
-| `READ ME.txt` | 기존 MATLAB 실행 안내 |
+| [`singlecopter_control_Final.slx`](./simulation/singlecopter_control_Final.slx) | 이산시간 폐루프 자세 제어 및 베인·서보·기체 모델의 최종 Simulink 모델 |
+| [`run_singlecopter_simulink_3d.m`](./simulation/run_singlecopter_simulink_3d.m) | 모델 출력에 기반한 3D 비행 시나리오 및 조종 스틱 시각화 |
+| [`Singlecopter.ino`](./firmware/Singlecopter/Singlecopter.ino) | ESP32의 전체 입출력과 자세 추정·제어 루프 통합 |
+| [`singlecopter_controller.c`](./firmware/Singlecopter/singlecopter_controller.c)<br>[`singlecopter_controller.h`](./firmware/Singlecopter/singlecopter_controller.h) | 하드웨어 독립적인 C 제어기 구현 및 인터페이스 |
+| [`Model.h`](./firmware/Singlecopter/Model.h) | 제어 관련 자료구조와 단순화된 모델 및 변환 함수 |
+| [`Calibration.h`](./firmware/Singlecopter/Calibration.h) | 프로젝트 기체에 대한 보정 파라미터 |
+| [`FlightGate.h`](./firmware/Singlecopter/FlightGate.h) | 동작 준비 상태 및 운용 모드 관리 로직 |
+| [`LevelTrimCapture.h`](./firmware/Singlecopter/LevelTrimCapture.h) | 정지 상태의 롤·피치 기준 자세 수집 및 관리 |
+| [`README.txt`](./simulation/README.txt) | MATLAB 시뮬레이션 실행 안내 |
 
 > 발표용 PPT와 원본 제출 ZIP은 공개 저장소의 소스 구성에서 제외한다.
 
@@ -370,7 +370,7 @@ The demonstration script creates a temporary copy of the original SLX model to c
 
 #### 3.3 Running the Simulation
 
-In MATLAB R2024a with Simulink installed, set the simulation folder as the current working folder. Place the SLX and M files in the same folder.
+In MATLAB R2024a with Simulink installed, set the repository’s [`simulation/`](./simulation/) directory as the current folder. It contains both the SLX model and the MATLAB script.
 
 Run the following function in the MATLAB Command Window:
 
@@ -439,12 +439,12 @@ The simulation and firmware are academic development artifacts. No independently
 
 ### 6. Project File Structure
 
-The project files are organized as follows, based on the final source archive.
+The repository contains the [firmware](./firmware/Singlecopter/) and [simulation files](./simulation/) shown below.
 
 ```text
 Singlecopter-Attitude-Control/
 ├── README.md
-├── Main_Control_Code/
+├── firmware/Singlecopter/
 │   ├── Singlecopter.ino
 │   ├── singlecopter_controller.c
 │   ├── singlecopter_controller.h
@@ -452,23 +452,23 @@ Singlecopter-Attitude-Control/
 │   ├── Calibration.h
 │   ├── FlightGate.h
 │   └── LevelTrimCapture.h
-└── 시뮬레이션 실행/
+└── simulation/
     ├── singlecopter_control_Final.slx
     ├── run_singlecopter_simulink_3d.m
-    └── READ ME.txt
+    └── README.txt
 ```
 
 | File | Description |
 | :--- | :--- |
-| `singlecopter_control_Final.slx` | Final discrete-time closed-loop attitude-control model, including vane, servo, and vehicle models |
-| `run_singlecopter_simulink_3d.m` | 3D flight scenario and pilot-stick visualization based on model outputs |
-| `Singlecopter.ino` | ESP32 integration of input/output processing, attitude estimation, and the control loop |
-| `singlecopter_controller.c / .h` | Hardware-independent C controller implementation and interface |
-| `Model.h` | Control data structures, simplified models, and transformation functions |
-| `Calibration.h` | Calibration parameters for the project vehicle |
-| `FlightGate.h` | System readiness and operating-mode management logic |
-| `LevelTrimCapture.h` | Acquisition and management of stationary roll and pitch reference attitude |
-| `READ ME.txt` | Original MATLAB execution instructions |
+| [`singlecopter_control_Final.slx`](./simulation/singlecopter_control_Final.slx) | Final discrete-time closed-loop attitude-control model, including vane, servo, and vehicle models |
+| [`run_singlecopter_simulink_3d.m`](./simulation/run_singlecopter_simulink_3d.m) | 3D flight scenario and pilot-stick visualization based on model outputs |
+| [`Singlecopter.ino`](./firmware/Singlecopter/Singlecopter.ino) | ESP32 integration of input/output processing, attitude estimation, and the control loop |
+| [`singlecopter_controller.c`](./firmware/Singlecopter/singlecopter_controller.c)<br>[`singlecopter_controller.h`](./firmware/Singlecopter/singlecopter_controller.h) | Hardware-independent C controller implementation and interface |
+| [`Model.h`](./firmware/Singlecopter/Model.h) | Control data structures, simplified models, and transformation functions |
+| [`Calibration.h`](./firmware/Singlecopter/Calibration.h) | Calibration parameters for the project vehicle |
+| [`FlightGate.h`](./firmware/Singlecopter/FlightGate.h) | System readiness and operating-mode management logic |
+| [`LevelTrimCapture.h`](./firmware/Singlecopter/LevelTrimCapture.h) | Acquisition and management of stationary roll and pitch reference attitude |
+| [`README.txt`](./simulation/README.txt) | MATLAB simulation instructions |
 
 > The presentation PPT and original submission ZIP are excluded from the public source repository.
 
