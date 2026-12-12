@@ -20,6 +20,20 @@
 
 ---
 
+<div align="center">
+
+## Prototype Demo / 실기체 시연
+
+
+
+https://github.com/user-attachments/assets/7510ffb5-46d4-4a79-962d-908f3db46ce3
+
+
+
+</div>
+
+---
+
 ## 한국어
 
 ### 초록
